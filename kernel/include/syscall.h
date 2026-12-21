@@ -1,4 +1,30 @@
 #pragma once
 
+enum syscalls_numbers {
+	SN_READ_SYSCALL = 0,
+	SN_WRITE_SYSCALL = 1,
+	SN_OPEN_SYSCALL = 2,
+	SN_CLOSE_SYSCALL = 3,
+
+	SN_LSEEK_SYSCALL = 8,
+
+	SN_BRK_SYSCALL = 12,
+
+	SN_DUP_SYSCALL = 32,
+	SN_DUP2_SYSCALL = 33,
+
+	SN_GETPID_SYSCALL = 39,
+
+	SN_FORK_SYSCALL = 57,
+	SN_EXECVE_SYSCALL = 59,
+	SN_EXIT_SYSCALL = 60,
+	SN_WAIT_SYSCALL = 61,
+	SN_KILL_SYSCALL = 62,
+
+	SN_GETTIMEOFDAY_SYSCALL = 96,
+
+	SN_GETPPID_SYSCALL = 110,
+};
+
 void init_usermode();
 void usermode_jump_ring3(void (*init)());

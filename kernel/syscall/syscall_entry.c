@@ -56,52 +56,52 @@ void syscall_kernel_handler(struct interrupt_info* syscall_info) {
 	struct process_control_block* pcb = pm_get_curr_pcb();
 	uint64_t syscall_num = syscall_info->rax;
 	switch (syscall_num) {
-		case 0:
+		case SN_READ_SYSCALL:
 			syscall_read_handler(pcb, syscall_info);
 			break;
-		case 1:
+		case SN_WRITE_SYSCALL:
 			syscall_write_handler(pcb, syscall_info);
 			break;
-		case 2:
+		case SN_OPEN_SYSCALL:
 			syscall_open_handler(pcb, syscall_info);
 			break;
-		case 3:
+		case SN_CLOSE_SYSCALL:
 			syscall_close_handler(pcb, syscall_info);
 			break;
-		case 8:
+		case SN_LSEEK_SYSCALL:
 			syscall_lseek_handler(pcb, syscall_info);
 			break;
-		case 12:
+		case SN_BRK_SYSCALL:
 			syscall_brk_handler(pcb, syscall_info);
 			break;
-		case 32:
+		case SN_DUP_SYSCALL:
 			syscall_dup_handler(pcb, syscall_info);
 			break;
-		case 33:
+		case SN_DUP2_SYSCALL:
 			syscall_dup2_handler(pcb, syscall_info);
 			break;
-		case 39:
+		case SN_GETPID_SYSCALL:
 			syscall_getpid_handler(pcb, syscall_info);
 			break;
-		case 57:
+		case SN_FORK_SYSCALL:
 			syscall_fork_handler(pcb, syscall_info);
 			break;
-		case 59:
+		case SN_EXECVE_SYSCALL:
 			syscall_execve_handler(pcb, syscall_info);
 			break;
-		case 60:
+		case SN_EXIT_SYSCALL:
 			syscall_exit_handler(pcb, syscall_info);
 			break;
-		case 61:
+		case SN_WAIT_SYSCALL:
 			syscall_wait_handler(pcb, syscall_info);
 			break;
-		case 62:
+		case SN_KILL_SYSCALL:
 			syscall_kill_handler(pcb, syscall_info);
 			break;
-		case 96:
+		case SN_GETTIMEOFDAY_SYSCALL:
 			syscall_info->rax = gettimeofday((struct timeval*)syscall_info->rdi);
 			break;
-		case 110:
+		case SN_GETPPID_SYSCALL:
 			syscall_getppid_handler(pcb, syscall_info);
 			break;
 		default: {
